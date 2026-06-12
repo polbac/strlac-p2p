@@ -1,0 +1,63 @@
+# Manifest de catálogo
+
+El manifest es el contrato central del catálogo STRLAC. Versión actual: **v3**.
+
+## Ejemplo (STRLC009)
+
+```json
+{
+  "version": 3,
+  "updatedAt": "2026-06-12T00:00:00Z",
+  "releases": [
+    {
+      "id": "STRLC009",
+      "title": "CALATO + 8 COMPOSITORXS",
+      "artist": "CALATO + 8 compositorxs",
+      "year": 2025,
+      "coverArt": "/artwork/STRLC009.jpg",
+      "description": "Feature release del colectivo tecno-biológico STRLAC.",
+      "externalLinks": {
+        "bandcamp": "https://strlac.bandcamp.com/"
+      },
+      "tracks": [
+        {
+          "id": "STRLC009-01",
+          "title": "Track 01",
+          "duration": 245,
+          "trackNumber": 1,
+          "files": {
+            "stream": {
+              "path": "STRLC009/01-track.ogg",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "sizeBytes": 3200000,
+              "mimeType": "audio/ogg"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Reglas
+
+| Campo | Regla |
+|-------|-------|
+| `version` | Siempre `3` |
+| `stream` | Obligatorio por track (reproducción web) |
+| `flac` | Opcional (archivo maestro para sync) |
+| `signature` | Obligatoria desde Fase 2 (Ed25519) |
+| `path` | Relativo a la raíz de `~/strlac-catalog/` |
+
+## Schema Zod
+
+Validación compartida en el monorepo: `packages/catalog/src/types.ts`.
+
+## Endpoints
+
+| Método | URL | Descripción |
+|--------|-----|-------------|
+| `GET` | `/api/catalog` | Manifest completo (firmado en producción) |
+
+Ver [Tech Spec §5.1](/proyecto/tech-spec#51-catalog-manifest-v3) para el contrato completo.

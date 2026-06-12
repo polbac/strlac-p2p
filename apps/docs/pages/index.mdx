@@ -1,0 +1,30 @@
+# STRLAC P2P
+
+Documentación técnica de la red de streaming distribuida del sello [STRLAC](https://www.strlac.xyz/).
+
+Colectivo tecno-biológico de músicas mutantes, arte sonoro y otras aventuras sónicas.
+
+## Qué es este proyecto
+
+Una red donde el catálogo del sello se escucha desde la web propia mediante **nodos distribuidos** (computadoras, Raspberry Pi, servidores) que streaman audio — sin depender de un único CDN corporativo.
+
+El catálogo puede seguir en [Bandcamp](https://strlac.bandcamp.com/) u otras plataformas, pero **strlac.xyz** será el único lugar con streaming P2P del catálogo completo.
+
+## Guías rápidas
+
+| Audiencia | Empieza aquí |
+|-----------|--------------|
+| Desarrollo del proyecto | [Tech Spec](/proyecto/tech-spec) → [Plan de trabajo](/proyecto/work-plan) |
+| Operador de nodo | [Configuración de nodos](/nodos/setup) |
+| Integración / APIs | [Contratos API](/referencia/api) |
+
+## Principios
+
+1. **Control plane en Vercel, data plane en nodos** — metadata online; el audio nunca pasa por Vercel.
+2. **Oyentes solo en navegador** — streaming vía HTTP Range (v1).
+3. **Nodo semilla = autoridad de sync** — si cae, los peers ya sincronizados siguen sirviendo.
+4. **Operable a escala pequeña** — 2–5 nodos, ~20 oyentes simultáneos.
+
+## Repositorio
+
+Código y documentación fuente: [github.com/polbac/strlac-p2p](https://github.com/polbac/strlac-p2p)

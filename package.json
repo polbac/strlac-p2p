@@ -8,6 +8,8 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "dev:docs": "npm run dev --workspace=@strlac/docs",
+    "build:docs": "npm run build --workspace=@strlac/docs",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "publish-release": "npm run build -w @strlac/publish-cli && node apps/publish-cli/dist/index.js"

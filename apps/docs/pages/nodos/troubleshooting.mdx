@@ -1,0 +1,42 @@
+# Troubleshooting
+
+Problemas frecuentes al operar un nodo STRLAC.
+
+| Síntoma | Causa probable | Acción |
+|---------|----------------|--------|
+| No aparece en registry | Token incorrecto o heartbeat falla | Revisar logs del daemon, verificar `NODE_AUTH_TOKEN` |
+| 404 en stream | Archivo no sync o path distinto al manifest | Comparar paths y hashes con el [manifest](/referencia/manifest) |
+| CORS error en browser | Origen no permitido | Añadir dominio en config CORS del daemon |
+| Buffering constante | Upload insuficiente | Reducir `MAX_CONNECTIONS` o migrar a VPS |
+| Syncthing en 99% eternamente | Archivo grande o red lenta | Esperar; verificar que ambos nodos están online |
+| Túnel caído | `cloudflared` no corre como servicio | Configurar systemd / launchd; ver [Cloudflare Tunnel](/nodos/cloudflare-tunnel) |
+| HEAD /stream falla | Hash mismatch | Re-sincronizar carpeta; verificar integridad con `sha256sum` |
+
+## Checklist de diagnóstico
+
+```bash
+# ¿Responde el daemon local?
+curl -I http://localhost:3847/health
+
+# ¿Responde vía túnel?
+curl -I https://peer-01.strlac.xyz/health
+
+# ¿El track existe?
+curl -I https://peer-01.strlac.xyz/stream/STRLC009-01
+
+# ¿Syncthing sincronizado?
+# Abrir UI local: http://127.0.0.1:8384
+```
+
+## Variables de entorno
+
+Si el heartbeat falla, revisar que estas variables estén definidas:
+
+```bash
+NODE_ID=peer-madrid-01
+PUBLIC_URL=https://peer-01.strlac.xyz
+REGISTRY_URL=https://www.strlac.xyz/api/nodes
+NODE_AUTH_TOKEN=<secreto>
+```
+
+[← Volver a configuración](/nodos/setup)

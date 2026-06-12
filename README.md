@@ -6,16 +6,32 @@ Este repositorio se desarrolla **tech spec driven**: la especificación técnica
 
 ## Documentación
 
-| Documento | Descripción |
-|-----------|-------------|
-| [docs/TECH_SPEC.md](docs/TECH_SPEC.md) | Especificación técnica completa (arquitectura, contratos, decisiones) |
-| [docs/WORK_PLAN.md](docs/WORK_PLAN.md) | Plan de trabajo por fases, criterios de aceptación y flujo de desarrollo |
-| [docs/examples/manifest-STRLC009.json](docs/examples/manifest-STRLC009.json) | Ejemplo de manifest de catálogo (release piloto) |
-| [docs/ops/NODE_SETUP.md](docs/ops/NODE_SETUP.md) | Guía operativa: Syncthing, Cloudflare Tunnel, daemon |
+Sitio de docs (Nextra + Next.js): **`apps/docs`** — deploy en Vercel.
+
+```bash
+npm install
+npm run dev:docs    # http://localhost:3000
+npm run build:docs
+```
+
+| Recurso | Descripción |
+|---------|-------------|
+| [apps/docs](apps/docs) | Sitio de documentación (fuente canónica para deploy) |
+| [docs/TECH_SPEC.md](docs/TECH_SPEC.md) | Tech spec en markdown (espejo; editar también en `apps/docs`) |
+| [docs/WORK_PLAN.md](docs/WORK_PLAN.md) | Plan de trabajo en markdown |
+
+### Deploy en Vercel
+
+1. Importar el repo en [Vercel](https://vercel.com)
+2. **Root Directory:** `apps/docs`
+3. Framework: Next.js (detectado automáticamente)
+4. El `vercel.json` en `apps/docs` instala dependencias desde la raíz del monorepo
+
+Basado en el [Nextra Docs Starter Kit](https://vercel.com/templates/next.js/documentation-starter-kit).
 
 ## Estado del proyecto
 
-**Fase actual:** documentación y diseño (pre-implementación).
+**Fase actual:** documentación y diseño (pre-implementación). Sitio de docs en `apps/docs` listo para deploy en Vercel.
 
 El borrador inicial del schema de catálogo vive en `packages/catalog/` pero el monorepo aún no está scaffolded por completo. Ver [WORK_PLAN.md](docs/WORK_PLAN.md) para el orden de implementación.
 

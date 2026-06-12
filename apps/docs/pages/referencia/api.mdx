@@ -1,0 +1,82 @@
+# Contratos API
+
+APIs del **control plane** en Vercel. El audio se sirve directamente desde los nodos.
+
+## Registry de nodos
+
+### Heartbeat
+
+`POST /api/nodes/heartbeat` — autenticado con `Authorization: Bearer <NODE_AUTH_TOKEN>`
+
+```json
+{
+  "nodeId": "peer-madrid-01",
+  "publicUrl": "https://peer-madrid-01.strlac.xyz",
+  "tracks": ["STRLC009-01", "STRLC009-02"],
+  "maxConnections": 5,
+  "bandwidthKbps": 5000
+}
+```
+
+**Respuesta:** `204 No Content`
+
+Los nodos envían heartbeat cada **30 segundos**. El registry expira nodos sin heartbeat en **90 segundos**.
+
+### Listar nodos
+
+`GET /api/nodes?track=STRLC009-01`
+
+```json
+{
+  "nodes": [
+    {
+      "nodeId": "peer-madrid-01",
+      "publicUrl": "https://peer-madrid-01.strlac.xyz",
+      "lastSeen": "2026-06-12T14:30:00Z",
+      "latencyMs": null
+    }
+  ]
+}
+```
+
+El cliente web mide latencia con `HEAD` al endpoint de stream antes de reproducir.
+
+## Streaming (nodo)
+
+Servido por cada nodo peer, **no** por Vercel.
+
+### Stream
+
+`GET {publicUrl}/stream/{trackId}`
+
+- Soporta `Range: bytes=0-`
+- Responde `206 Partial Content` con `Accept-Ranges: bytes`
+- `Content-Type` según manifest (`audio/ogg`, `audio/mpeg`, etc.)
+- CORS: `Access-Control-Allow-Origin: https://www.strlac.xyz`
+
+### Health check
+
+| Endpoint | Uso |
+|----------|-----|
+| `HEAD /health` | Daemon vivo |
+| `HEAD /stream/{trackId}` | Track disponible y hash OK |
+
+## Flujo de reproducción
+
+```mermaid
+sequenceDiagram
+  participant U as Usuario
+  participant W as strlac.xyz
+  participant R as Registry
+  participant N as Nodo
+
+  U->>W: Play track
+  W->>R: GET /api/nodes?track=ID
+  R-->>W: nodos online
+  W->>N: HEAD /stream/ID
+  W->>N: GET con Range
+  N-->>W: chunks de audio
+  W-->>U: reproducción
+```
+
+Detalle completo en [Tech Spec](/proyecto/tech-spec).

@@ -1,0 +1,42 @@
+# Syncthing
+
+Syncthing sincroniza la carpeta de catálogo entre el nodo semilla y los peers. El daemon STRLAC **no** reemplaza Syncthing: solo observa la carpeta ya sincronizada.
+
+## Semilla (nodo principal de sync)
+
+1. Instalar [Syncthing](https://syncthing.net/downloads/).
+2. Crear carpeta `strlac-catalog` y marcarla como **Send Only** hacia los peers.
+3. Compartir con cada peer por Device ID.
+4. Los nuevos releases se copian aquí primero; Syncthing propaga.
+
+## Peers
+
+1. Instalar Syncthing.
+2. Aceptar share de la semilla.
+3. Carpeta en modo **Receive Only** (opcional, evita edits accidentales).
+4. Verificar que archivos aparecen y tamaños coinciden.
+
+## Estructura de carpetas
+
+```
+~/strlac-catalog/
+├── STRLC009/
+│   ├── 01-track.ogg
+│   └── 01-track.flac
+└── STRLC010/
+    └── ...
+```
+
+## Verificación
+
+```bash
+sha256sum ~/strlac-catalog/STRLC009/01-track.ogg
+```
+
+Comparar el hash con el valor del [manifest de catálogo](/referencia/manifest).
+
+## Comportamiento sin semilla
+
+Entre peers **ya sincronizados**, Syncthing puede seguir propagando cambios sin que la semilla esté online. Solo las **nuevas publicaciones** requieren que alguien introduzca los archivos en la red (típicamente la semilla).
+
+[← Volver a configuración](/nodos/setup)

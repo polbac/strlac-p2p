@@ -1,0 +1,63 @@
+# Cloudflare Tunnel
+
+Cada nodo detrás de un router doméstico necesita una URL HTTPS pública para que el navegador pueda streamar audio sin abrir puertos manualmente.
+
+[Cloudflare Tunnel](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/) (gratis) asigna un hostname como `peer-01.strlac.xyz` que apunta al daemon local.
+
+## Pasos por nodo
+
+1. Instalar `cloudflared` desde la [documentación de Cloudflare](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/).
+2. Autenticar:
+
+```bash
+cloudflared tunnel login
+```
+
+3. Crear túnel:
+
+```bash
+cloudflared tunnel create strlac-peer-01
+```
+
+4. Configurar ingress (puerto **3847** por defecto del daemon):
+
+```yaml
+# ~/.cloudflared/config.yml
+tunnel: <TUNNEL_ID>
+credentials-file: /path/to/<TUNNEL_ID>.json
+
+ingress:
+  - hostname: peer-01.strlac.xyz
+    service: http://localhost:3847
+  - service: http_status:404
+```
+
+5. Crear DNS CNAME en Cloudflare: `peer-01` → `<TUNNEL_ID>.cfargotunnel.com`
+6. Ejecutar:
+
+```bash
+cloudflared tunnel run strlac-peer-01
+```
+
+## VPS siempre-online
+
+Repetir el mismo proceso en un VPS (Hetzner, DigitalOcean, etc.) como **nodo de respaldo**. Este nodo debe estar siempre en el registry y es la red de seguridad cuando los nodos hogareños están apagados.
+
+## systemd (Linux)
+
+```ini
+# /etc/systemd/system/cloudflared-strlac.service
+[Unit]
+Description=Cloudflare Tunnel STRLAC
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared tunnel run strlac-peer-01
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+[← Volver a configuración](/nodos/setup)

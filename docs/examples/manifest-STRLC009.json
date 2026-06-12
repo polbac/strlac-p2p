@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "updatedAt": "2026-06-12T00:00:00Z",
+  "releases": [
+    {
+      "id": "STRLC009",
+      "title": "CALATO + 8 COMPOSITORXS",
+      "artist": "CALATO + 8 compositorxs",
+      "year": 2025,
+      "coverArt": "/artwork/STRLC009.jpg",
+      "description": "Feature release del colectivo tecno-biológico STRLAC.",
+      "externalLinks": {
+        "bandcamp": "https://strlac.bandcamp.com/"
+      },
+      "tracks": [
+        {
+          "id": "STRLC009-01",
+          "title": "Track 01 (placeholder)",
+          "duration": 245,
+          "trackNumber": 1,
+          "files": {
+            "stream": {
+              "path": "STRLC009/01-track.ogg",
+              "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+              "sizeBytes": 3200000,
+              "mimeType": "audio/ogg"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
